@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ink font-sans text-slate-300 antialiased;
+}
+::selection { background: #4f8cff55; color: #fff; }
+
+/* subtle grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-accent via-sky-400 to-cyan bg-clip-text text-transparent;
+}
+
+.card {
+  @apply rounded-2xl border border-line bg-panel/80 backdrop-blur;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
